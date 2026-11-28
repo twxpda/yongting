@@ -14,12 +14,12 @@ VSVersionInfo(
       StringTable('080404B0', [
         StringStruct('CompanyName', '全唐人狂朝'),
         StringStruct('FileDescription', '泳听 · 为游泳爱好者听书准备的工具'),
-        StringStruct('FileVersion', '1.0.1'),
+        StringStruct('FileVersion', '1.0.2'),
         StringStruct('InternalName', 'Yongting'),
         StringStruct('LegalCopyright', 'Copyright (C) 2026 全唐人狂朝 · GPL-3.0-or-later'),
         StringStruct('OriginalFilename', '泳听.exe'),
         StringStruct('ProductName', '泳听'),
-        StringStruct('ProductVersion', '1.0.1')
+        StringStruct('ProductVersion', '1.0.2')
       ])
     ]),
     VarFileInfo([VarStruct('Translation', [2052, 1200])])

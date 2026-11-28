@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
 setlocal
-rem 泳听 打包脚本：双击本文件，出绿色版到 ..\发布\泳听，并压成 泳听-v1.0.1.zip
+rem 泳听 打包脚本：双击本文件，出绿色版到 ..\发布\泳听，并压成 泳听-v1.0.2.zip
 set "HERE=%~dp0"
 set "WS=%HERE%.."
 set "PY=C:\Users\twxpd\AppData\Local\Programs\Python\Python312\python.exe"
@@ -32,11 +32,11 @@ for %%F in (帮助.html 说明ReadMe.txt LICENSE README.md CHANGELOG.md THIRD-PA
 )
 
 echo [4/4] 压缩发布包...
-"%PY%" "%HERE%make_zip.py" "%WS%\发布\泳听" "%WS%\发布\泳听-v1.0.1.zip"
+"%PY%" "%HERE%make_zip.py" "%WS%\发布\泳听" "%WS%\发布\泳听-v1.0.2.zip"
 if errorlevel 1 ( echo 压缩失败 & pause & exit /b 1 )
 
 echo.
 echo 完成：
 echo   绿色版目录：%WS%\发布\泳听
-echo   发布包：    %WS%\发布\泳听-v1.0.1.zip
+echo   发布包：    %WS%\发布\泳听-v1.0.2.zip
 pause

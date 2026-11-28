@@ -1,9 +1,9 @@
 {
-  "version": "1.0.1",
-  "date": "2026-11-28",
-  "title": "泳听 1.0.1",
-  "notes": "新增输入输出设置、软件更新检查、关于窗口与赞助支持；预设重排为 6 套；发布包加入纯文本说明。",
+  "version": "1.0.2",
+  "date": "2026-11-29",
+  "title": "泳听 1.0.2",
+  "notes": "修复资源管理器详细信息/列表视图图标不显示；含 1.0.1 的输入输出设置、更新检查、赞助双卡与新图标。",
   "url": "https://github.com/twxpda/yongting/releases/latest",
-  "download": "https://github.com/twxpda/yongting/releases/download/v1.0.1/yongting-v1.0.1.zip",
+  "download": "https://github.com/twxpda/yongting/releases/download/v1.0.2/yongting-v1.0.2.zip",
   "min_windows": "10.0.17763"
 }

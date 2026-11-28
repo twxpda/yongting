@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 全唐人狂朝
-"""泳听 v1.0.1 —— 图形界面（PySide6）
+"""泳听 v1.0.2 —— 图形界面（PySide6）
 
 列表里放什么就处理什么；不读盘、不扫描目录，除非你显式要求。
 """
@@ -33,14 +33,14 @@ from PySide6.QtWidgets import (QAbstractItemView, QApplication, QButtonGroup, QB
                                QTableWidgetItem, QVBoxLayout, QWidget)
 
 APP_NAME = "泳听"
-APP_VER = "1.0.1"
+APP_VER = "1.0.2"
 APP_AUTHOR = "全唐人狂朝"
 APP_LICENSE = "GPL-3.0-or-later"
 APP_HOME = "https://github.com/twxpda/yongting"
 APP_SOURCE = "https://github.com/twxpda/yongting"
 APP_WEIBO = "https://weibo.com/u/1280309965"
 APP_GITEE = "https://gitee.com/twxpda/yongting"
-BUILD_DATE = "2026-11-28"
+BUILD_DATE = "2026-11-29"
 
 # 更新检查只读静态 JSON，不架服务器、不上报任何信息。
 # 注意：改这个列表本身需要发版；改 version.json 的内容不需要发版。
