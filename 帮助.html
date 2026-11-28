@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>泳听 · 操作说明</title>
+<style>
+body{font-family:"Microsoft YaHei UI","Microsoft YaHei",sans-serif;max-width:860px;margin:40px auto;
+padding:0 24px;color:#1f2328;line-height:1.75;font-size:15px;}
+h1{font-size:24px;border-bottom:2px solid #0f6cbd;padding-bottom:10px;}
+h2{font-size:18px;margin-top:32px;color:#0f6cbd;}
+h3{font-size:15px;margin-top:20px;}
+code{background:#f3f4f6;padding:1px 5px;border-radius:4px;font-size:13.5px;}
+.note{background:#f7f9fb;border-left:3px solid #0f6cbd;padding:10px 14px;margin:14px 0;border-radius:4px;}
+table{border-collapse:collapse;margin:12px 0;} td,th{border:1px solid #e3e6ea;padding:6px 10px;font-size:14px;}
+th{background:#fafbfc;} kbd{background:#fff;border:1px solid #d7dde4;border-bottom-width:2px;border-radius:4px;padding:1px 6px;font-size:13px;}
+</style></head><body>
+<h1>泳听 · 操作说明</h1>
+<p style="color:#5b6470;margin-top:-6px">v1.0.1 · 2026-11-28 · 为游泳爱好者听书准备的工具~</p>
+
+<h2>五步跑完一本书</h2>
+<ol>
+<li><b>点「＋ 添加文件」</b>选你要处理的那几个文件，或者点「＋ 添加文件夹」把整个文件夹加进来（会把子目录里的音频全部列入）</li>
+<li><b>选输出目录</b>（建议本机硬盘，方便试听）</li>
+<li><b>（可选）点「预读文件」</b>先看每章多长、成品大概多长</li>
+<li><b>（可选）点「当前参数」那条</b>调倍速、响度、格式，或从「预设」里挑一套</li>
+<li><b>点「开始处理」</b>。跑完底部会给一句话总结</li>
+</ol>
+
+<div class="note">程序永远不修改源文件。输出目录如果和源目录重合，文件名会自动加参数后缀，不会覆盖原文件。</div>
+
+<h2>设置菜单（右上角「设置 ▾」）</h2>
+<table>
+<tr><th>菜单项</th><th>做什么</th></tr>
+<tr><td>输入输出设置…</td><td>三个按钮：<b>打开</b>（多选文件加入列表）/ <b>打开文件夹</b>（递归加入）/ <b>保存到</b>（选输出目录）。和主窗口双向同步，主窗口那行也保留。</td></tr>
+<tr><td>自定义参数设置…</td><td>变速、响度、编码、高级、文件名规则，五个页签，全部可手填。</td></tr>
+<tr><td>预设管理…</td><td>新建、复制、重命名、删除、改备注。</td></tr>
+<tr><td>软件更新…</td><td>显示当前版本，可立即检查；默认每天自动检查一次，可关闭。</td></tr>
+<tr><td>关于泳听…</td><td>版本、构建日期、作者、许可证、第三方组件、主页、源码、微博、赞助。</td></tr>
+</table>
+<p>发布包里还有一份纯文本 <code>说明ReadMe.txt</code>，不方便开浏览器时直接看它。</p>
+
+<h2>6 套内置预设</h2>
+<table>
+<tr><th>预设</th><th>参数</th><th>什么时候用</th></tr>
+<tr><td>游泳·省空间</td><td>单声道 64k · 1.8x · -13 LUFS</td><td>日常首选，约 28 MB/小时</td></tr>
+<tr><td>游泳·高音质</td><td>单声道 96k · 1.8x · -13 LUFS</td><td>耳机容量够时</td></tr>
+<tr><td>游泳·更响·水下增强</td><td>单声道 96k · 1.8x · -11 LUFS + 压缩 + 高通/提亮</td><td>水声大、骨传导听不清</td></tr>
+<tr><td>通用·音量+倍速转MP3</td><td>立体声 128k · 1.8x</td><td>不游泳时听音乐/播客</td></tr>
+<tr><td>通用·只对齐音量转MP3</td><td>立体声 128k · 1.0x</td><td>不改速度，只统一音量</td></tr>
+<tr><td>通用·只统一音量</td><td>单声道 64k · 1.0x</td><td>不改速度，只统一音量并压小</td></tr>
+</table>
+<p>预设只是参数快照，改完不会自动覆盖；要覆盖请点「保存到当前预设」。</p>
+
+<h2>赞助栏</h2>
+<p>右侧常驻（方案 A）或底部常驻（方案 B），在赞助栏上<b>点右键</b>可随时切换。程序会读取远程 <code>sponsor.json</code> 并按 SHA-256 校验后更新赞助码；网络失败时用本地缓存，没缓存就用内置说明图。</p>
+
+<h2>列表怎么编辑</h2>
+<table>
+<tr><th>操作</th><th>方式</th></tr>
+<tr><td>添加文件 / 文件夹</td><td>工具栏按钮、右键菜单、或直接把文件/文件夹拖进窗口</td></tr>
+<tr><td>从列表移除</td><td>选中后按 <kbd>Delete</kbd>，或右键「从列表移除」（<b>不会删磁盘文件</b>）</td></tr>
+<tr><td>本次不处理某几章</td><td>把行首的勾去掉（勾选框是「这次做不做」，不是删掉）</td></tr>
+<tr><td>全选 / 全不选</td><td>点表头那个勾选框；或 <kbd>Ctrl</kbd>+<kbd>A</kbd> 选中、<kbd>空格</kbd> 切换勾选</td></tr>
+<tr><td>单独改某一行倍速</td><td>直接改那一行的倍速数字框，或右键「单独设置这一行的倍速…」</td></tr>
+<tr><td>清空列表</td><td>工具栏「清空」</td></tr>
+</table>
+
+<h3>快捷键</h3>
+<p><kbd>Ctrl</kbd>+<kbd>O</kbd> 添加文件 · <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> 添加文件夹 · <kbd>F5</kbd> 预读 ·
+<kbd>Ctrl</kbd>+<kbd>Enter</kbd> 开始 · <kbd>Esc</kbd> 停止 · <kbd>Ctrl</kbd>+<kbd>,</kbd> 参数设置 ·
+<kbd>F1</kbd> 帮助 · <kbd>Ctrl</kbd>+<kbd>S</kbd> 保存任务清单（放到 macOS 上会自动变成 ⌘）</p>
+
+<h2>输出放在哪</h2>
+<p>默认规则是「<b>每个来源加一层</b>」：</p>
+<table>
+<tr><th>你怎么加进来的</th><th>成品位置（输出目录设为 D:\成品）</th></tr>
+<tr><td>拖入文件夹「三体」</td><td><code>D:\成品\三体\第01章.mp3</code></td></tr>
+<tr><td>再拖入「球状闪电」</td><td><code>D:\成品\球状闪电\第01章.mp3</code>（不会和上一本撞名）</td></tr>
+<tr><td>添加了 10 个单文件（都在「三体」里）</td><td><code>D:\成品\三体\第01章.mp3 …</code></td></tr>
+</table>
+<p>「输出结构」下拉里还能换成「保留来源内相对路径」或「全部平铺」。<b>鼠标停在列表任意一行上，能看到它最终落在哪个路径。</b></p>
+
+<h2>结果怎么看</h2>
+<ul>
+<li><b>状态列</b>：✔ 完成 / ⏳ 处理中 62% / ⚠ 失败：原因 / ⏭ 已完成（跳过）/ ⊘ 未勾选 / ⊘ 已取消</li>
+<li><b>时长列</b>：<code>32:14 → ≈17:54</code> 带 ≈ 的是按倍速算的预估（浅灰斜体），处理完会变成实测值</li>
+<li><b>响度列</b>：<code>-21.3 → -13.4 (-0.4)</code>，括号里是偏差。偏差超过 0.5 LU 会标黄</li>
+<li>全部成功时<b>不会弹窗</b>，底部一句话；有失败才会弹窗，可以直接「重试失败项」</li>
+</ul>
+
+<div class="note">响度列要在「设置 → 自定义参数设置 → 响度」里开着「处理后回检」才有（默认开）。它会多花约 25% 时间，因为要把成品再解码测一遍——
+但这样你看到的才是文件里<b>实际</b>是多少，而不是「我本来想设多少」。</div>
+
+<h2>参数怎么填</h2>
+<p>每个参数右边的灰色小问号，鼠标停上去都有一句说明。几个关键值：</p>
+<table>
+<tr><th>参数</th><th>建议</th><th>说明</th></tr>
+<tr><td>倍速</td><td>1.5 – 2.0</td><td>有声书本身念得慢，1.8 是常见选择。</td></tr>
+<tr><td>目标响度</td><td>-13 LUFS</td><td>数值越大越响。提不上去时不是设置没生效，而是被真峰值卡住了，改用「轻度压缩」。</td></tr>
+<tr><td>真峰值</td><td>-1.0 dBTP</td><td>MP3 解码后会比目标高约 1 dB，属正常过冲。</td></tr>
+<tr><td>码率</td><td>64 kbps 单声道</td><td>语音足够干净，约 28 MB/小时。</td></tr>
+<tr><td>水下增强</td><td>骨传导/水下耳机建议开</td><td>切掉 100Hz 以下的低频（水里本来也传不过去），再把 3kHz 提亮 3dB——语音清晰度主要靠这一段。属于拿音质换清晰度。</td></tr>
+<tr><td>并发数</td><td>自动</td><td>按物理核数推算；也可点「重新标定」实测一圈挑最快的。</td></tr>
+</table>
+
+<h2>常见问题</h2>
+<p><b>点了开始但感觉没变响？</b>看结果里「成品响度」和偏差。偏差是 -1.5 这种大负数，说明被真峰值顶住了，
+该开「轻度压缩」而不是继续加 LUFS 数字。</p>
+<p><b>输出目录里已经有同名文件？</b>开始处理时会弹窗问你怎么处理：跳过 / 覆盖 / 自动改名 / 先停下自己去移走。</p>
+<p><b>想对比不同参数？</b>「设置 → 自定义参数设置」里「另存为新预设」，或者把文件名规则改成「源文件名 + 参数」，
+同一章跑两遍，文件名自带区别。</p>
+<p><b>想重跑上次那批？</b>列表关掉就没了（这是故意的，避免一开软件就去读盘）。
+可以用 <kbd>Ctrl</kbd>+<kbd>S</kbd> 存一份任务清单，下次再拖进来。</p>
+</body></html>

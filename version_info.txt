@@ -1,0 +1,27 @@
+VSVersionInfo(
+  ffi=FixedFileInfo(
+    filevers=(1, 0, 1, 0),
+    prodvers=(1, 0, 1, 0),
+    mask=0x3f,
+    flags=0x0,
+    OS=0x40004,
+    fileType=0x1,
+    subtype=0x0,
+    date=(0, 0)
+  ),
+  kids=[
+    StringFileInfo([
+      StringTable('080404B0', [
+        StringStruct('CompanyName', '全唐人狂朝'),
+        StringStruct('FileDescription', '泳听 · 为游泳爱好者听书准备的工具'),
+        StringStruct('FileVersion', '1.0.1'),
+        StringStruct('InternalName', 'Yongting'),
+        StringStruct('LegalCopyright', 'Copyright (C) 2026 全唐人狂朝 · GPL-3.0-or-later'),
+        StringStruct('OriginalFilename', '泳听.exe'),
+        StringStruct('ProductName', '泳听'),
+        StringStruct('ProductVersion', '1.0.1')
+      ])
+    ]),
+    VarFileInfo([VarStruct('Translation', [2052, 1200])])
+  ]
+)
