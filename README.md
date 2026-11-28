@@ -33,7 +33,7 @@
 
 ## 下载
 
-到 [Releases](https://github.com/twxpda/yongting/releases/latest) 下载 `泳听-v1.0.1.zip`，解压到任意文件夹，双击 `泳听.exe`。
+到 [Releases](https://github.com/twxpda/yongting/releases/latest) 下载 `yongting-v1.0.1.zip`，解压到任意文件夹，双击 `泳听.exe`。
 
 - 系统要求：**Windows 10 1809+ / Windows 11，64 位**
 - 不需要安装 Python，不需要单独装 ffmpeg（已随包附带）

@@ -4,6 +4,6 @@
   "title": "泳听 1.0.1",
   "notes": "新增输入输出设置、软件更新检查、关于窗口与赞助支持；预设重排为 6 套；发布包加入纯文本说明。",
   "url": "https://github.com/twxpda/yongting/releases/latest",
-  "download": "https://github.com/twxpda/yongting/releases/download/v1.0.1/%E6%B3%B3%E5%90%AC-v1.0.1.zip",
+  "download": "https://github.com/twxpda/yongting/releases/download/v1.0.1/yongting-v1.0.1.zip",
   "min_windows": "10.0.17763"
 }
