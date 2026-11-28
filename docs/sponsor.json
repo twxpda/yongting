@@ -1,9 +1,9 @@
 {
-  "note": "赞助码由作者在发布新版本时上传；sha256 用于客户端校验，为空表示不启用远程更新。",
-  "alipay": "",
-  "wechat": "",
+  "note": "赞助码由作者维护；sha256 用于客户端校验，改图后同步更新这里。",
+  "alipay": "https://cdn.jsdelivr.net/gh/twxpda/yongting@main/docs/sponsor/alipay.png",
+  "wechat": "https://cdn.jsdelivr.net/gh/twxpda/yongting@main/docs/sponsor/wechat.png",
   "sha256": {
-    "alipay": "",
-    "wechat": ""
+    "alipay": "e26b340c7c8f2f94e179568fe16014a2d84c0802eb654b3effcdbf48659d4c59",
+    "wechat": "ab56f361f0f4d6c59e3b34548a77d8bac984f2833d4e062a50aa059104a82b80"
   }
 }

@@ -1,111 +1,218 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><title>泳听 · 操作说明</title>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>泳听 · 使用说明</title>
 <style>
-body{font-family:"Microsoft YaHei UI","Microsoft YaHei",sans-serif;max-width:860px;margin:40px auto;
-padding:0 24px;color:#1f2328;line-height:1.75;font-size:15px;}
-h1{font-size:24px;border-bottom:2px solid #0f6cbd;padding-bottom:10px;}
-h2{font-size:18px;margin-top:32px;color:#0f6cbd;}
-h3{font-size:15px;margin-top:20px;}
-code{background:#f3f4f6;padding:1px 5px;border-radius:4px;font-size:13.5px;}
-.note{background:#f7f9fb;border-left:3px solid #0f6cbd;padding:10px 14px;margin:14px 0;border-radius:4px;}
-table{border-collapse:collapse;margin:12px 0;} td,th{border:1px solid #e3e6ea;padding:6px 10px;font-size:14px;}
-th{background:#fafbfc;} kbd{background:#fff;border:1px solid #d7dde4;border-bottom-width:2px;border-radius:4px;padding:1px 6px;font-size:13px;}
+:root{--blue:#0f6cbd;--ink:#1f2328;--muted:#5b6470;--line:#e3e6ea;--bg:#f7f9fb}
+*{box-sizing:border-box}
+body{font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;
+ max-width:900px;margin:36px auto;padding:0 24px;color:var(--ink);line-height:1.8;font-size:15px}
+h1{font-size:26px;margin:0 0 6px;border-bottom:2px solid var(--blue);padding-bottom:12px}
+.sub{color:var(--muted);font-size:13px;margin-bottom:26px}
+h2{font-size:20px;color:var(--blue);margin:40px 0 10px;padding-top:6px}
+h3.group{font-size:16px;margin:30px 0 8px;color:#16324f;background:#eef6fd;
+ border-left:4px solid var(--blue);padding:7px 12px;border-radius:4px}
+h3.opt{font-size:16px;margin:26px 0 8px}
+h3.opt .num{display:inline-block;min-width:24px;height:24px;line-height:24px;border-radius:50%;
+ background:var(--blue);color:#fff;text-align:center;font-size:12px;margin-right:8px;vertical-align:2px}
+table{border-collapse:collapse;width:100%;margin:6px 0 4px}
+th,td{border:1px solid var(--line);padding:8px 12px;vertical-align:top;font-size:14px}
+th{width:96px;text-align:left;color:var(--muted);font-weight:600;background:var(--bg);white-space:nowrap}
+.line{margin:2px 0}
+.note{background:#fff8e6;border-left:3px solid #f0b429;padding:8px 12px;border-radius:4px;color:#5b4a1f}
+blockquote{margin:16px 0;padding:10px 16px;background:#eef6fd;border-left:4px solid #19a7c8;
+ color:#29404f;border-radius:4px}
+.plain{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 18px}
+.preset{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0}
+.preset b{color:#16324f}
+.preset span{display:block;color:var(--muted);font-size:13.5px;margin-top:3px}
+details{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:8px 0}
+summary{cursor:pointer;font-weight:650}
+details p{margin:8px 0 0;color:var(--muted);font-size:14px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 18px;font-size:14px}
+.toc a{color:var(--blue);text-decoration:none;margin-right:14px;white-space:nowrap}
+a{color:var(--blue)}
+code{background:#f0f3f6;border-radius:3px;padding:0 4px}
+.foot{margin-top:36px;color:#8390a0;font-size:12px;border-top:1px solid var(--line);padding-top:14px}
 </style></head><body>
-<h1>泳听 · 操作说明</h1>
-<p style="color:#5b6470;margin-top:-6px">v1.0.1 · 2026-11-28 · 为游泳爱好者听书准备的工具~</p>
+<h1>泳听 · 使用说明</h1>
+<div class="sub">v1.0.1 · 为游泳爱好者听书准备的工具~</div>
+<div class="toc"><b>快速跳转：</b>
+<a href="#s1">30 秒上手</a><a href="#s2">选项说明</a><a href="#s3">6 套预设</a>
+<a href="#s4">常见问题</a><a href="#s5">文件与数据</a><a href="#s6">更新与隐私</a>
+<a href="#s7">系统与格式</a><a href="#s8">许可证</a><a href="#s9">联系与赞助</a></div>
 
-<h2>五步跑完一本书</h2>
-<ol>
-<li><b>点「＋ 添加文件」</b>选你要处理的那几个文件，或者点「＋ 添加文件夹」把整个文件夹加进来（会把子目录里的音频全部列入）</li>
-<li><b>选输出目录</b>（建议本机硬盘，方便试听）</li>
-<li><b>（可选）点「预读文件」</b>先看每章多长、成品大概多长</li>
-<li><b>（可选）点「当前参数」那条</b>调倍速、响度、格式，或从「预设」里挑一套</li>
-<li><b>点「开始处理」</b>。跑完底部会给一句话总结</li>
-</ol>
-
-<div class="note">程序永远不修改源文件。输出目录如果和源目录重合，文件名会自动加参数后缀，不会覆盖原文件。</div>
-
-<h2>设置菜单（右上角「设置 ▾」）</h2>
+<blockquote>在长泳中很无聊吧？听歌影响节奏吧？听书时主播读得太慢，每个文件<br>音量不一，频繁调整音量甚至听不清很讨厌吧？本软件就是解决这些<br>问题的~</blockquote>
+<h2 id="s1">一、30 秒上手</h2>
+<ol><li>点「＋ 添加文件」或「＋ 添加文件夹」，也可以直接拖进来。</li><li>选输出目录（建议本机硬盘）。</li><li>（可选）点「预读文件」看时长。</li><li>（可选）从「预设」挑一套，或点「当前参数」自己调。</li><li>点「开始处理」。</li></ol>
+<p class="sub" style="margin-top:10px">程序永远不修改源文件。输出目录和源目录重合时，文件名会自动加<br>参数后缀，不会覆盖原文件。</p>
+<h2 id="s2">二、选项说明</h2>
+<h3 class="group">A. 听感（最常改的五项）</h3>
+<h3 class="opt"><span class="num">1</span>倍速</h3>
 <table>
-<tr><th>菜单项</th><th>做什么</th></tr>
-<tr><td>输入输出设置…</td><td>三个按钮：<b>打开</b>（多选文件加入列表）/ <b>打开文件夹</b>（递归加入）/ <b>保存到</b>（选输出目录）。和主窗口双向同步，主窗口那行也保留。</td></tr>
-<tr><td>自定义参数设置…</td><td>变速、响度、编码、高级、文件名规则，五个页签，全部可手填。</td></tr>
-<tr><td>预设管理…</td><td>新建、复制、重命名、删除、改备注。</td></tr>
-<tr><td>软件更新…</td><td>显示当前版本，可立即检查；默认每天自动检查一次，可关闭。</td></tr>
-<tr><td>关于泳听…</td><td>版本、构建日期、作者、许可证、第三方组件、主页、源码、微博、赞助。</td></tr>
+<tr><th>功能</th><td><div class="line">整体加快或放慢，音高不变。</div></td></tr>
+<tr><th>默认</th><td><div class="line">1.8 倍。</div></td></tr>
+<tr><th>什么时候改</th><td><div class="line">主播特别慢、想再快一点        → 2.0</div><div class="line">想保留语气、不想太赶          → 1.5</div><div class="line">音乐、播客、评书              → 1.0</div></td></tr>
+<tr><th>示例</th><td><div class="line">32:14 的章节</div><div class="line">1.5x → 21:29</div><div class="line">1.8x → 17:54</div><div class="line">2.0x → 16:07</div></td></tr>
+<tr><th>注意</th><td><div class="note"><div class="line">2.5x 以上人声会开始发尖、换气声变密，有声书一般不超过 2.0。</div></div></td></tr>
 </table>
-<p>发布包里还有一份纯文本 <code>说明ReadMe.txt</code>，不方便开浏览器时直接看它。</p>
-
-<h2>6 套内置预设</h2>
+<h3 class="opt"><span class="num">2</span>目标响度（LUFS）</h3>
 <table>
-<tr><th>预设</th><th>参数</th><th>什么时候用</th></tr>
-<tr><td>游泳·省空间</td><td>单声道 64k · 1.8x · -13 LUFS</td><td>日常首选，约 28 MB/小时</td></tr>
-<tr><td>游泳·高音质</td><td>单声道 96k · 1.8x · -13 LUFS</td><td>耳机容量够时</td></tr>
-<tr><td>游泳·更响·水下增强</td><td>单声道 96k · 1.8x · -11 LUFS + 压缩 + 高通/提亮</td><td>水声大、骨传导听不清</td></tr>
-<tr><td>通用·音量+倍速转MP3</td><td>立体声 128k · 1.8x</td><td>不游泳时听音乐/播客</td></tr>
-<tr><td>通用·只对齐音量转MP3</td><td>立体声 128k · 1.0x</td><td>不改速度，只统一音量</td></tr>
-<tr><td>通用·只统一音量</td><td>单声道 64k · 1.0x</td><td>不改速度，只统一音量并压小</td></tr>
+<tr><th>功能</th><td><div class="line">把所有章节对齐到同一个平均音量，不用每章拧音量。</div></td></tr>
+<tr><th>默认</th><td><div class="line">-13 LUFS。</div></td></tr>
+<tr><th>什么时候改</th><td><div class="line">水声大、骨传导听不清          → -11</div><div class="line">只想统一，不想更响            → -14</div></td></tr>
+<tr><th>示例</th><td><div class="line">原 -21.3 LUFS 的章节，成品 -13.1，偏差 -0.1</div><div class="line">原 -19.8 LUFS 的章节，成品 -13.0，偏差  0.0</div></td></tr>
+<tr><th>注意</th><td><div class="note"><div class="line">设了 -11 却只到 -13，通常是真峰值顶住了。这时继续加数字</div><div class="line">没用，改开「轻度压缩」把平均电平抬起来。</div></div></td></tr>
 </table>
-<p>预设只是参数快照，改完不会自动覆盖；要覆盖请点「保存到当前预设」。</p>
-
-<h2>赞助栏</h2>
-<p>右侧常驻（方案 A）或底部常驻（方案 B），在赞助栏上<b>点右键</b>可随时切换。程序会读取远程 <code>sponsor.json</code> 并按 SHA-256 校验后更新赞助码；网络失败时用本地缓存，没缓存就用内置说明图。</p>
-
-<h2>列表怎么编辑</h2>
+<h3 class="opt"><span class="num">3</span>真峰值（dBTP）</h3>
 <table>
-<tr><th>操作</th><th>方式</th></tr>
-<tr><td>添加文件 / 文件夹</td><td>工具栏按钮、右键菜单、或直接把文件/文件夹拖进窗口</td></tr>
-<tr><td>从列表移除</td><td>选中后按 <kbd>Delete</kbd>，或右键「从列表移除」（<b>不会删磁盘文件</b>）</td></tr>
-<tr><td>本次不处理某几章</td><td>把行首的勾去掉（勾选框是「这次做不做」，不是删掉）</td></tr>
-<tr><td>全选 / 全不选</td><td>点表头那个勾选框；或 <kbd>Ctrl</kbd>+<kbd>A</kbd> 选中、<kbd>空格</kbd> 切换勾选</td></tr>
-<tr><td>单独改某一行倍速</td><td>直接改那一行的倍速数字框，或右键「单独设置这一行的倍速…」</td></tr>
-<tr><td>清空列表</td><td>工具栏「清空」</td></tr>
+<tr><th>功能</th><td><div class="line">限制瞬间最大峰值，防止爆音和耳机破音。</div></td></tr>
+<tr><th>默认</th><td><div class="line">-1.0 dBTP。</div></td></tr>
+<tr><th>什么时候改</th><td><div class="line">耳机容易破音、想更保险        → -2.0</div><div class="line">追求更响、能接受一点过冲      → -0.8</div></td></tr>
+<tr><th>示例</th><td><div class="line">目标 -1.0，MP3 成品实测 -0.2，报告里显示“超出 +0.8”</div><div class="line">这不是算错，是 MP3 编码后的码间过冲，通常高约 1 dB。</div></td></tr>
+<tr><th>注意</th><td><div class="note"><div class="line">把内部目标压到 -2.0 只会让成品整体变轻，峰值降不了多少，</div><div class="line">默认不加余量，报告里如实显示。</div></div></td></tr>
 </table>
-
-<h3>快捷键</h3>
-<p><kbd>Ctrl</kbd>+<kbd>O</kbd> 添加文件 · <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> 添加文件夹 · <kbd>F5</kbd> 预读 ·
-<kbd>Ctrl</kbd>+<kbd>Enter</kbd> 开始 · <kbd>Esc</kbd> 停止 · <kbd>Ctrl</kbd>+<kbd>,</kbd> 参数设置 ·
-<kbd>F1</kbd> 帮助 · <kbd>Ctrl</kbd>+<kbd>S</kbd> 保存任务清单（放到 macOS 上会自动变成 ⌘）</p>
-
-<h2>输出放在哪</h2>
-<p>默认规则是「<b>每个来源加一层</b>」：</p>
+<h3 class="opt"><span class="num">4</span>轻度压缩</h3>
 <table>
-<tr><th>你怎么加进来的</th><th>成品位置（输出目录设为 D:\成品）</th></tr>
-<tr><td>拖入文件夹「三体」</td><td><code>D:\成品\三体\第01章.mp3</code></td></tr>
-<tr><td>再拖入「球状闪电」</td><td><code>D:\成品\球状闪电\第01章.mp3</code>（不会和上一本撞名）</td></tr>
-<tr><td>添加了 10 个单文件（都在「三体」里）</td><td><code>D:\成品\三体\第01章.mp3 …</code></td></tr>
+<tr><th>功能</th><td><div class="line">把朗读的平均电平抬起来、压住尖峰，再对齐响度。</div></td></tr>
+<tr><th>默认</th><td><div class="line">关。</div></td></tr>
+<tr><th>什么时候改</th><td><div class="line">水声大、骨传导听不清          → 开</div><div class="line">只想统一音量、保留起伏        → 关</div></td></tr>
+<tr><th>参数</th><td><div class="line">阈值 -20 dB：超过这个电平才开始压</div><div class="line">比率 2.5:1：超过阈值 2.5 dB，只放行 1 dB</div><div class="line">启动 20 ms / 释放 250 ms：适合人声</div></td></tr>
+<tr><th>示例</th><td><div class="line">一个 -10 dB 的尖峰，阈值 -20、比率 2.5:1</div><div class="line">压完约 -16 dB，相当于压掉 6 dB</div></td></tr>
+<tr><th>注意</th><td><div class="note"><div class="line">压缩是“用起伏换响度”。换气声、口水声也会被抬高，</div><div class="line">整本听感会更平，不建议给音乐用。</div></div></td></tr>
 </table>
-<p>「输出结构」下拉里还能换成「保留来源内相对路径」或「全部平铺」。<b>鼠标停在列表任意一行上，能看到它最终落在哪个路径。</b></p>
-
-<h2>结果怎么看</h2>
-<ul>
-<li><b>状态列</b>：✔ 完成 / ⏳ 处理中 62% / ⚠ 失败：原因 / ⏭ 已完成（跳过）/ ⊘ 未勾选 / ⊘ 已取消</li>
-<li><b>时长列</b>：<code>32:14 → ≈17:54</code> 带 ≈ 的是按倍速算的预估（浅灰斜体），处理完会变成实测值</li>
-<li><b>响度列</b>：<code>-21.3 → -13.4 (-0.4)</code>，括号里是偏差。偏差超过 0.5 LU 会标黄</li>
-<li>全部成功时<b>不会弹窗</b>，底部一句话；有失败才会弹窗，可以直接「重试失败项」</li>
-</ul>
-
-<div class="note">响度列要在「设置 → 自定义参数设置 → 响度」里开着「处理后回检」才有（默认开）。它会多花约 25% 时间，因为要把成品再解码测一遍——
-但这样你看到的才是文件里<b>实际</b>是多少，而不是「我本来想设多少」。</div>
-
-<h2>参数怎么填</h2>
-<p>每个参数右边的灰色小问号，鼠标停上去都有一句说明。几个关键值：</p>
+<h3 class="opt"><span class="num">5</span>水下增强</h3>
 <table>
-<tr><th>参数</th><th>建议</th><th>说明</th></tr>
-<tr><td>倍速</td><td>1.5 – 2.0</td><td>有声书本身念得慢，1.8 是常见选择。</td></tr>
-<tr><td>目标响度</td><td>-13 LUFS</td><td>数值越大越响。提不上去时不是设置没生效，而是被真峰值卡住了，改用「轻度压缩」。</td></tr>
-<tr><td>真峰值</td><td>-1.0 dBTP</td><td>MP3 解码后会比目标高约 1 dB，属正常过冲。</td></tr>
-<tr><td>码率</td><td>64 kbps 单声道</td><td>语音足够干净，约 28 MB/小时。</td></tr>
-<tr><td>水下增强</td><td>骨传导/水下耳机建议开</td><td>切掉 100Hz 以下的低频（水里本来也传不过去），再把 3kHz 提亮 3dB——语音清晰度主要靠这一段。属于拿音质换清晰度。</td></tr>
-<tr><td>并发数</td><td>自动</td><td>按物理核数推算；也可点「重新标定」实测一圈挑最快的。</td></tr>
+<tr><th>功能</th><td><div class="line">切掉水里传不过去的低频，再提亮语音关键频段。</div></td></tr>
+<tr><th>默认</th><td><div class="line">关。</div></td></tr>
+<tr><th>参数</th><td><div class="line">高通 100 Hz：100 Hz 以下切掉</div><div class="line">提亮 3000 Hz +3 dB：语音清晰度主要靠这一段</div></td></tr>
+<tr><th>什么时候改</th><td><div class="line">骨传导、防水入耳耳机          → 开</div><div class="line">音乐、播客                    → 关</div></td></tr>
+<tr><th>示例</th><td><div class="line">男声的低频轰鸣减少，s / sh / c 这些辅音更清楚；</div><div class="line">代价是声音变薄、贝斯和鼓会被削掉。</div></td></tr>
+<tr><th>注意</th><td><div class="note"><div class="line">水下增强只改频响，不改声道；单声道是另一个独立选项。</div></div></td></tr>
 </table>
-
-<h2>常见问题</h2>
-<p><b>点了开始但感觉没变响？</b>看结果里「成品响度」和偏差。偏差是 -1.5 这种大负数，说明被真峰值顶住了，
-该开「轻度压缩」而不是继续加 LUFS 数字。</p>
-<p><b>输出目录里已经有同名文件？</b>开始处理时会弹窗问你怎么处理：跳过 / 覆盖 / 自动改名 / 先停下自己去移走。</p>
-<p><b>想对比不同参数？</b>「设置 → 自定义参数设置」里「另存为新预设」，或者把文件名规则改成「源文件名 + 参数」，
-同一章跑两遍，文件名自带区别。</p>
-<p><b>想重跑上次那批？</b>列表关掉就没了（这是故意的，避免一开软件就去读盘）。
-可以用 <kbd>Ctrl</kbd>+<kbd>S</kbd> 存一份任务清单，下次再拖进来。</p>
+<h3 class="group">B. 体积与兼容（决定文件多大、耳机能不能放）</h3>
+<h3 class="opt"><span class="num">6</span>码率</h3>
+<table>
+<tr><th>功能</th><td><div class="line">每秒用多少数据，直接决定体积和音质。</div></td></tr>
+<tr><th>默认</th><td><div class="line">64 kbps 单声道 CBR（固定码率，兼容性最好）。</div></td></tr>
+<tr><th>什么时候改</th><td><div class="line">游泳耳机、只听人声            → 64k</div><div class="line">空间够、想要更好一点          → 96k</div><div class="line">音乐、播客、立体声            → 128k</div></td></tr>
+<tr><th>示例</th><td><div class="line">17:54 的成品</div><div class="line">64k 单声道   → 约 8.6 MB</div><div class="line">96k 单声道   → 约 12.9 MB</div><div class="line">128k 立体声  → 约 17.2 MB</div></td></tr>
+<tr><th>注意</th><td><div class="note"><div class="line">32k 以下语音会发闷、齿音变机械，不建议。</div></div></td></tr>
+</table>
+<h3 class="opt"><span class="num">7</span>声道</h3>
+<table>
+<tr><th>功能</th><td><div class="line">单声道省一半空间；立体声保留左右；只取左声道避开假立体声。</div></td></tr>
+<tr><th>默认</th><td><div class="line">单声道。</div></td></tr>
+<tr><th>什么时候改</th><td><div class="line">有声书、游泳耳机              → 单声道</div><div class="line">音乐、播客                    → 立体声</div><div class="line">左右声道相位别扭、人声发空    → 只取左声道</div></td></tr>
+<tr><th>示例</th><td><div class="line">同一章 128k 立体声约 17.2 MB，换 64k 单声道约 8.6 MB。</div></td></tr>
+<tr><th>注意</th><td><div class="note"><div class="line">有些“立体声”是把单声道复制到左右，折叠回单声道可能相位</div><div class="line">抵消、人声变空；这种情况用「只取左声道」。</div></div></td></tr>
+</table>
+<h3 class="opt"><span class="num">8</span>格式</h3>
+<table>
+<tr><th>功能</th><td><div class="line">决定成品是什么文件、耳机认不认。</div></td></tr>
+<tr><th>默认</th><td><div class="line">MP3。</div></td></tr>
+<tr><th>什么时候改</th><td><div class="line">防水 MP3 耳机、老播放器        → MP3</div><div class="line">苹果设备、想要同体积更好一点  → M4A</div><div class="line">只在电脑/手机上听、追求体积   → OPUS</div><div class="line">无损存档                      → FLAC / WAV</div></td></tr>
+<tr><th>示例</th><td><div class="line">同一章 17:54</div><div class="line">MP3 64k 约 8.6 MB</div><div class="line">M4A 64k 约 8.6 MB（同码率体积接近）</div><div class="line">FLAC 无损可能上百 MB</div></td></tr>
+<tr><th>注意</th><td><div class="note"><div class="line">绝大多数防水 MP3 耳机只认 MP3；不确定就用 MP3。</div></div></td></tr>
+</table>
+<h3 class="opt"><span class="num">9</span>采样率</h3>
+<table>
+<tr><th>功能</th><td><div class="line">每秒采多少个点；22050 只保留到 11 kHz 左右的高频。</div></td></tr>
+<tr><th>默认</th><td><div class="line">44100 Hz。</div></td></tr>
+<tr><th>什么时候改</th><td><div class="line">耳机兼容性优先                → 44100</div><div class="line">纯语音、想少一点高频细节      → 22050</div><div class="line">做视频素材                    → 48000</div></td></tr>
+<tr><th>示例</th><td><div class="line">同一章 64k CBR，22050 和 44100 的文件大小几乎一样；</div><div class="line">因为 CBR 由码率决定体积，降采样只降低高频细节，不缩体积。</div></td></tr>
+<tr><th>注意</th><td><div class="note"><div class="line">22050 以上高频会被切掉，音乐不要用；语音可以接受。</div></div></td></tr>
+</table>
+<h3 class="group">C. 文件放哪、叫什么</h3>
+<h3 class="opt"><span class="num">10</span>输出结构</h3>
+<table>
+<tr><th>功能</th><td><div class="line">决定成品要不要按书名/子目录分层。</div></td></tr>
+<tr><th>默认</th><td><div class="line">每个来源加一层。</div></td></tr>
+<tr><th>什么时候改</th><td><div class="line">一次处理多本书、怕撞名        → 每个来源加一层</div><div class="line">输出目录已经按书分好          → 保留相对路径</div><div class="line">只想全部倒进一个文件夹        → 全部平铺</div></td></tr>
+<tr><th>示例</th><td><div class="line">把「三体」文件夹作为来源添加，源 D:\有声书\三体\第01章.mp3，输出 D:\成品</div><div class="line">每个来源加一层 → D:\成品\三体\第01章.mp3</div><div class="line">保留相对路径   → D:\成品\第01章.mp3</div><div class="line">全部平铺       → D:\成品\第01章.mp3</div></td></tr>
+<tr><th>注意</th><td><div class="note"><div class="line">把「三体」整个文件夹加进来时，三种模式的区别最明显；</div><div class="line">只加单个文件时，前两种结果通常一样。</div></div></td></tr>
+</table>
+<h3 class="opt"><span class="num">11</span>文件名规则</h3>
+<table>
+<tr><th>功能</th><td><div class="line">决定成品叫什么。</div></td></tr>
+<tr><th>默认</th><td><div class="line">源文件名。</div></td></tr>
+<tr><th>什么时候改</th><td><div class="line">干净、跟源一致                → 源文件名</div><div class="line">同一章跑多套参数、想区分      → 源文件名 + 参数</div><div class="line">想统一编号、加日期            → 自定义模板</div></td></tr>
+<tr><th>示例</th><td><div class="line">源文件名        → 第01章.mp3</div><div class="line">源文件名 + 参数 → 第01章 [1.8x -13LUFS 64k].mp3</div><div class="line">自定义模板      → 001 第01章 [1.8x].mp3</div><div class="line">模板变量：</div><div class="line">{name} 原文件名   {index} 序号   {speed} 倍速   {lufs} 目标响度</div><div class="line">{tp} 真峰值       {br} 码率      {codec} 格式   {date} 日期</div></td></tr>
+<tr><th>注意</th><td><div class="note"><div class="line">Windows 文件名不允许 \ / : * ? " &lt; &gt; |，程序会自动换成 _。</div></div></td></tr>
+</table>
+<h3 class="opt"><span class="num">12</span>重名处理</h3>
+<table>
+<tr><th>功能</th><td><div class="line">输出目录已有同名文件时怎么办。</div></td></tr>
+<tr><th>默认</th><td><div class="line">跳过。</div></td></tr>
+<tr><th>什么时候改</th><td><div class="line">不想覆盖旧成品                → 跳过</div><div class="line">确定要重新生成                → 覆盖</div><div class="line">想保留两版                    → 自动改名</div></td></tr>
+<tr><th>示例</th><td><div class="line">输出目录已有 第01章.mp3</div><div class="line">跳过     → 这一章不处理</div><div class="line">覆盖     → 直接替换旧文件</div><div class="line">自动改名 → 第01章-2.mp3</div></td></tr>
+<tr><th>注意</th><td><div class="note"><div class="line">这是开始处理时的弹窗选项，不是长期设置；覆盖/改名只发生在</div><div class="line">输出目录，源文件永远不动。</div></div></td></tr>
+</table>
+<h3 class="group">D. 速度与检查（一般不用改）</h3>
+<h3 class="opt"><span class="num">13</span>并发数</h3>
+<table>
+<tr><th>功能</th><td><div class="line">同时处理几个文件。</div></td></tr>
+<tr><th>默认</th><td><div class="line">自动（按物理核和 P/E 核推算）。</div></td></tr>
+<tr><th>什么时候改</th><td><div class="line">一般不用改                      → 自动</div><div class="line">处理时还想干别的、怕卡          → 调低</div><div class="line">机器很强、磁盘够快              → 调高</div></td></tr>
+<tr><th>示例</th><td><div class="line">40 小时素材，单进程约 30 分钟；</div><div class="line">本机 10 并发约 7~8 分钟。</div></td></tr>
+<tr><th>注意</th><td><div class="note"><div class="line">并发不是越高越快。磁盘、内存、杀毒软件都会成为瓶颈，</div><div class="line">太高反而变慢；可以点「重新标定」实测一圈。</div></div></td></tr>
+</table>
+<h3 class="opt"><span class="num">14</span>处理后回检</h3>
+<table>
+<tr><th>功能</th><td><div class="line">成品再解码测一次，显示实际响度和偏差。</div></td></tr>
+<tr><th>默认</th><td><div class="line">开。</div></td></tr>
+<tr><th>什么时候改</th><td><div class="line">想看到真实结果                  → 开</div><div class="line">只想快速试参数、省时间          → 关</div></td></tr>
+<tr><th>示例</th><td><div class="line">开：表格显示 -21.3 → -13.1 (-0.1)</div><div class="line">关：表格只显示 -21.3 → —</div></td></tr>
+<tr><th>注意</th><td><div class="note"><div class="line">回检会多花约 25~35% 时间；它测的是成品文件，不是“我设了多少”。</div></div></td></tr>
+</table>
+<h2 id="s3">三、6 套预设怎么选</h2>
+<div class="preset"><b>游泳·省空间（单声道 64k 1.8x）</b><span>日常首选，约 28 MB/小时，40 小时约 1.1 GB。</span></div>
+<div class="preset"><b>游泳·高音质（单声道 96k 1.8x）</b><span>耳机容量够、想要更好一点。</span></div>
+<div class="preset"><b>游泳·更响·水下增强（单声道 96k 1.8x）</b><span>水声大、骨传导听不清：-11 LUFS + 压缩 + 水下增强。</span></div>
+<div class="preset"><b>通用·音量+倍速转MP3（立体声 128k 1.8x）</b><span>不游泳时听音乐、播客。</span></div>
+<div class="preset"><b>通用·只对齐音量转MP3（立体声 128k）</b><span>不改速度，只统一音量。</span></div>
+<div class="preset"><b>通用·只统一音量（单声道 64k 1.0x）</b><span>不改速度，只统一音量并压小。</span></div>
+<p class="sub" style="margin-top:12px">预设只是上面这些选项的组合，选完还可以继续手改。<br>不确定选哪套：先用「游泳·省空间」跑一章，戴耳机听；<br>觉得不够响再换「游泳·更响·水下增强」。<br>不会选参数时：点「试听对比」，用第一个文件的前 3 分钟生成 4 档<br>响度样本，戴耳机听完再定。</p>
+<h2 id="s4">四、常见问题</h2>
+<details open><summary>设了 -13 LUFS 还是觉得不够响？</summary><p>多半是真峰值顶住了。继续加数字只会被限幅吃掉，开「轻度压缩」 把平均电平抬起来，再对齐响度。</p></details>
+<details open><summary>为什么成品真峰值比设定高一点？</summary><p>MP3 解码后的码间过冲是编码器特性，通常高约 1 dB。程序如实显示 实测值；真在意就把真峰值设成 -2.0。</p></details>
+<details open><summary>处理到一半关了软件，会重来吗？</summary><p>不会。重开后会跳过已完成的章节，只补失败和没做的。</p></details>
+<details open><summary>能同时开两个窗口吗？</summary><p>不能，程序会阻止。两个窗口抢同一个输出目录容易出错。</p></details>
+<details open><summary>能在 NAS 上直接运行吗？</summary><p>可以，但启动会慢 1~3 秒。更推荐程序放本机、源指向 NAS、 输出写本机硬盘。</p></details>
+<details open><summary>会修改我的源文件吗？</summary><p>不会。程序只读源文件；输出和源重合时自动加参数后缀。</p></details>
+<details open><summary>能不改速度、只统一音量吗？</summary><p>能。选「通用·只统一音量」或把倍速设成 1.0。</p></details>
+<details open><summary>耳机支持什么格式？</summary><p>绝大多数防水 MP3 耳机只认 MP3。用默认的 MP3 单声道 64k 最稳。</p></details>
+<h2 id="s5">五、文件与数据在哪</h2>
+<div class="plain">程序目录下的 data 文件夹：
+设置.json            上次的源/输出、参数、界面状态
+预设\*.json          你的预设，跟着文件夹走
+日志\YYYY-MM-DD.log  操作日志
+赞助\                远程赞助图的缓存
+data 跟着程序文件夹走，复制给别人时连预设一起带走。
+如果程序目录只读，会自动改用 %LOCALAPPDATA%\有声书工具\。
+不想要了：先关掉程序，直接删除整个文件夹即可。
+不写注册表、不开机自启、不装服务。</div>
+<h2 id="s6">六、更新检查与隐私</h2>
+<p>「设置 → 软件更新」默认开启，每天最多检查一次，可随时关闭。<br>只读取仓库里的静态 version.json，不上报任何信息、不统计、不收集。<br>检查到新版本只提示并打开下载页，绝不自动替换 exe。</p>
+<h2 id="s7">七、系统要求与支持格式</h2>
+<div class="plain">系统：Windows 10 1809 及以上 / Windows 11，64 位
+运行：绿色免安装，不需要 Python，不需要单独装 ffmpeg
+输入：MP3 / M4A / M4B / AAC / FLAC / WAV / OGG / OPUS / WMA /
+AIF / APE / MP4
+输出：MP3 / M4A(AAC) / OPUS / FLAC / WAV
+声道：单声道 / 立体声 / 只取左声道
+采样率：44100 / 48000 / 22050 Hz</div>
+<h2 id="s8">八、许可证与第三方</h2>
+<div class="plain">Copyright (C) 2026 全唐人狂朝
+本程序以 GPL-3.0-or-later 发布，详见 LICENSE。
+第三方组件：
+FFmpeg      GPL-3.0-or-later   https://ffmpeg.org/
+Qt/PySide6  LGPL-3.0           https://www.qt.io/
+Python      PSF-2.0            https://www.python.org/
+PyInstaller GPL-2.0+例外       https://pyinstaller.org/
+详见 THIRD-PARTY-NOTICES.md。</div>
+<h2 id="s9">九、联系与赞助</h2>
+<p>项目主页  https://github.com/twxpda/yongting<br>Gitee     https://gitee.com/twxpda/yongting<br>问题反馈  https://github.com/twxpda/yongting/issues<br>微博      https://weibo.com/u/1280309965<br>如果它帮你省下了调音量的时间，欢迎扫码赞助。</p>
+<blockquote>赞助大肥鱼点白饭吧~</blockquote>
+<div class="foot">泳听 v1.0.1 · Copyright (C) 2026 全唐人狂朝 · GPL-3.0-or-later</div>
 </body></html>

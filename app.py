@@ -22,8 +22,8 @@ from pathlib import Path
 from datetime import datetime
 
 from PySide6.QtCore import QLockFile, QRect, Qt, QThread, QTimer, QUrl, Signal
-from PySide6.QtGui import (QDesktopServices, QFont, QIcon, QKeySequence, QPainter,
-                           QPixmap, QShortcut)
+from PySide6.QtGui import (QDesktopServices, QFont, QIcon, QKeySequence, QPixmap,
+                           QShortcut)
 from PySide6.QtWidgets import (QAbstractItemView, QApplication, QButtonGroup, QBoxLayout,
                                QCheckBox, QComboBox, QDialog, QDoubleSpinBox, QFileDialog,
                                QFormLayout, QFrame, QGridLayout, QHBoxLayout, QHeaderView,
@@ -126,7 +126,9 @@ PRESET_BAD = re.compile(r'[\\/:*?"<>|]')
 
 # 图标与内置赞助图：源码在 icons/，打包后在 _internal/icons/
 APP_ICON = resource_path("icons/泳听.ico")
-BUILTIN_SPONSOR_IMG = resource_path("icons/sponsor-default.png")
+APP_ICON_PNG = resource_path("icons/icon-final-1024.png")
+BUILTIN_SPONSOR_ALIPAY = resource_path("icons/sponsor-alipay.png")
+BUILTIN_SPONSOR_WECHAT = resource_path("icons/sponsor-wechat.png")
 
 BUILTIN_PRESETS = {
     "游泳·省空间（单声道 64k 1.8x）": {
@@ -387,7 +389,7 @@ def sponsor_image(key):
     p = _sponsor_dest(key)
     if p.is_file() and p.stat().st_size > 200:
         return str(p)
-    return str(BUILTIN_SPONSOR_IMG)
+    return str(BUILTIN_SPONSOR_ALIPAY if key == "alipay" else BUILTIN_SPONSOR_WECHAT)
 
 
 # ---------------------------------------------------------------- 小工具
@@ -986,46 +988,29 @@ class InputOutputDialog(QDialog):
 
 
 # ---------------------------------------------------------------- 赞助
-def sponsor_pixmap(size=150):
-    """有远程赞助码就拼成一张双码图；否则用内置图。"""
-    a = sponsor_image("alipay")
-    w = sponsor_image("wechat")
-    cached = (Path(a) != BUILTIN_SPONSOR_IMG and Path(w) != BUILTIN_SPONSOR_IMG)
-    if cached:
-        pix = QPixmap(262, 132)
-        pix.fill(Qt.GlobalColor.white)
-        p = QPainter(pix)
-        for i, path in enumerate((a, w)):
-            im = QPixmap(path).scaled(122, 122, Qt.AspectRatioMode.KeepAspectRatio,
-                                      Qt.TransformationMode.SmoothTransformation)
-            p.drawPixmap(6 + i * 128, 5, im)
-        p.end()
-        return pix
-    return QPixmap(str(BUILTIN_SPONSOR_IMG)).scaled(
-        size, size, Qt.AspectRatioMode.KeepAspectRatio,
-        Qt.TransformationMode.SmoothTransformation)
-
-
 class SponsorDialog(QDialog):
     def __init__(self, parent):
         super().__init__(parent)
         self.setWindowTitle("赞助泳听")
-        self.setMinimumWidth(460)
+        self.setMinimumWidth(480)
         title = QLabel("<b style='font-size:17px'>赞助泳听</b>")
         text = QLabel(
             "泳听是免费、开源、无广告的小工具。<br>"
-            "如果它帮你省下了调音量的时间，欢迎扫码赞助，请作者喝杯水。<br><br>"
+            "如果它帮你省下了调音量的时间，欢迎扫码赞助大肥鱼点白饭吧~<br><br>"
             "<span style='color:#5b6470;font-size:12px'>赞助完全自愿，不影响任何功能。</span>")
         text.setWordWrap(True)
         text.setTextFormat(Qt.TextFormat.RichText)
-        img = QLabel()
-        img.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        img.setPixmap(sponsor_pixmap(260))
-        has_cache = (Path(sponsor_image("alipay")) != BUILTIN_SPONSOR_IMG)
-        tip = QLabel("" if has_cache else
-                     "赞助码尚未配置。当前显示的是内置说明图；作者上传后会通过 sponsor.json 自动更新。")
-        tip.setWordWrap(True)
-        tip.setStyleSheet("color:#8b949e;font-size:12px;")
+        imgs = QHBoxLayout()
+        imgs.setSpacing(10)
+        for key in ("wechat", "alipay"):
+            lb = QLabel()
+            lb.setAlignment(Qt.AlignmentFlag.AlignCenter)
+            pm = QPixmap(sponsor_image(key)).scaledToWidth(
+                200, Qt.TransformationMode.SmoothTransformation)
+            if not pm.isNull():
+                lb.setPixmap(pm)
+                lb.setFixedSize(pm.size())
+            imgs.addWidget(lb)
         b_weibo = QPushButton("微博联系作者")
         b_weibo.clicked.connect(lambda: QDesktopServices.openUrl(QUrl(APP_WEIBO)))
         b_close = QPushButton("关闭")
@@ -1038,8 +1023,7 @@ class SponsorDialog(QDialog):
         lay = QVBoxLayout(self)
         lay.addWidget(title)
         lay.addWidget(text)
-        lay.addWidget(img)
-        lay.addWidget(tip)
+        lay.addLayout(imgs)
         lay.addLayout(foot)
 
 
@@ -1061,9 +1045,11 @@ class SponsorBar(QFrame):
         self.lb_title = QLabel("赞助泳听")
         self.lb_title.setStyleSheet("color:#0f6cbd;font-weight:700;font-size:13px;")
         self.lb_title.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.lb_img = QLabel()
-        self.lb_img.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.lb_note = QLabel("扫码请作者喝杯水")
+        self.lb_wx = QLabel()
+        self.lb_wx.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.lb_ali = QLabel()
+        self.lb_ali.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.lb_note = QLabel("赞助大肥鱼点白饭吧~")
         self.lb_note.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.lb_note.setWordWrap(True)
         self.lb_note.setStyleSheet("color:#8390a0;font-size:11px;")
@@ -1074,7 +1060,8 @@ class SponsorBar(QFrame):
                                     "QPushButton:hover{text-decoration:underline;}")
         self.btn_more.clicked.connect(self._open_dialog)
         self.box.addWidget(self.lb_title)
-        self.box.addWidget(self.lb_img)
+        self.box.addWidget(self.lb_wx)
+        self.box.addWidget(self.lb_ali)
         self.box.addWidget(self.lb_note)
         self.box.addWidget(self.btn_more)
         self.box.addStretch(1)
@@ -1086,10 +1073,10 @@ class SponsorBar(QFrame):
             self.box.setDirection(QBoxLayout.Direction.LeftToRight)
             self.setMinimumWidth(0)
             self.setMaximumWidth(16777215)
-            self.setMinimumHeight(96)
-            self.setMaximumHeight(112)
+            self.setMinimumHeight(140)
+            self.setMaximumHeight(156)
             self.lb_title.setAlignment(Qt.AlignmentFlag.AlignCenter)
-            self.lb_note.setText("扫码请作者喝杯水")
+            self.lb_note.setText("赞助大肥鱼点白饭吧~")
             self.lb_note.setStyleSheet("color:#8390a0;font-size:11px;")
         else:
             self.box.setDirection(QBoxLayout.Direction.TopToBottom)
@@ -1097,13 +1084,17 @@ class SponsorBar(QFrame):
             self.setMaximumWidth(166)
             self.setMinimumHeight(0)
             self.setMaximumHeight(16777215)
-            self.lb_note.setText("扫码请作者\n喝杯水")
+            self.lb_note.setText("赞助大肥鱼\n点白饭吧~")
         self.refresh()
 
     def refresh(self):
-        pix = sponsor_pixmap(150 if self.mode == "A" else 74)
-        self.lb_img.setPixmap(pix)
-        self.lb_img.setFixedSize(pix.size())
+        width = 146 if self.mode == "A" else 108
+        for lb, key in ((self.lb_wx, "wechat"), (self.lb_ali, "alipay")):
+            pm = QPixmap(sponsor_image(key)).scaledToWidth(
+                width, Qt.TransformationMode.SmoothTransformation)
+            if not pm.isNull():
+                lb.setPixmap(pm)
+                lb.setFixedSize(pm.size())
 
     def _open_dialog(self):
         SponsorDialog(self.main).exec()
@@ -1124,8 +1115,9 @@ class AboutDialog(QDialog):
         self.setWindowTitle("关于泳听")
         self.setMinimumWidth(560)
         icon = QLabel()
-        if Path(APP_ICON).is_file():
-            icon.setPixmap(QPixmap(str(APP_ICON)).scaled(
+        src_icon = APP_ICON_PNG if Path(APP_ICON_PNG).is_file() else APP_ICON
+        if Path(src_icon).is_file():
+            icon.setPixmap(QPixmap(str(src_icon)).scaled(
                 64, 64, Qt.AspectRatioMode.KeepAspectRatio,
                 Qt.TransformationMode.SmoothTransformation))
         name = QLabel("<div style='font-size:22px;font-weight:700'>泳听 "
